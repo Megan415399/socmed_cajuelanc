@@ -8,6 +8,11 @@ $ln = htmlspecialchars($_POST['lastname']);
 $pass = htmlspecialchars($_POST['password']);
 $cpass = htmlspecialchars($_POST['cpassword']);
 
-$sql = "INSERT INTO account VALUES(0,'$email','$fn','$ln','$pass');";
+$sql = "INSERT INTO account VALUES (0,'$email','$fn','$ln','$pass');";
 
-$con->query($sql);
+$query_run = $con->query($sql);
+
+if($query_run) {
+    header("Location: ../login.php");
+    exit();
+}
